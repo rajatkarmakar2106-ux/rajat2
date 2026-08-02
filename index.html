@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VisionSight AI | Edge Edition</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1><i class="fa-solid fa-microchip"></i> VisionSight AI (Edge Engine)</h1>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <button id="fullscreen-btn" class="action-btn"><i class="fa-solid fa-expand"></i> Dashboard Full Screen</button>
+            <div class="live-indicator" id="status-indicator">
+                <div class="dot" style="background-color: #ffaa00;"></div>
+                LOADING AI MODELS...
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+        <!-- LEFT COLUMN: Live Feed & KPIs -->
+        <div class="left-col">
+            <div class="card p-0">
+                <div class="video-container" id="video-container">
+                    <video id="webcam" autoplay muted playsinline></video>
+                    <div class="video-overlay" style="z-index: 10;">
+                        <span style="color: #fff; font-size: 1rem; background: rgba(0,0,0,0.6); padding: 5px 10px; border-radius: 5px;">
+                            <i class="fa-solid fa-video"></i> Local AI Engine Active
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="stat-title">Total Audience</div>
+                    <div class="stat-value" id="total-count">0</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-title"><i class="fa-solid fa-mars"></i> Males</div>
+                    <div class="stat-value value-male" id="male-count">0</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-title"><i class="fa-solid fa-venus"></i> Females</div>
+                    <div class="stat-value value-female" id="female-count">0</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-title"><i class="fa-solid fa-child"></i> Children</div>
+                    <div class="stat-value value-child" id="child-count">0</div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-title">Demographic</div>
+                    <div class="stat-value" id="majority-gender" style="font-size: 1.2rem; margin-top: 5px; color: #a855f7;">Waiting...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Analytics & Targeted Ads -->
+        <div class="right-col">
+            <div class="card" style="height: 100%; display: flex; flex-direction: column;">
+                
+                <h3 style="margin-bottom: 10px; font-weight: 500; font-size: 1.1rem; color: #e2e8f0; z-index: 2;">Real-time Distribution</h3>
+                
+                <div class="chart-container">
+                    <canvas id="genderChart"></canvas>
+                </div>
+
+                <hr style="border: none; border-top: 1px solid var(--border-color); margin: 20px 0;">
+
+                <h3 style="margin-bottom: 15px; font-weight: 500; font-size: 1.1rem; color: #e2e8f0; z-index: 2;">Targeted Media Delivery</h3>
+                
+                <div class="ad-container ad-neutral" id="dynamic-ad">
+                    <button id="ad-fullscreen-btn" class="ad-fs-btn" title="Expand Ad"><i class="fa-solid fa-expand"></i></button>
+
+                    <!-- Dual Layer System prevents black screen flashing -->
+                    <img id="ad-img-1" src="" alt="Ad Layer 1" class="ad-layer">
+                    <video id="ad-vid-1" src="" autoplay loop muted playsinline class="ad-layer"></video>
+
+                    <img id="ad-img-2" src="" alt="Ad Layer 2" class="ad-layer">
+                    <video id="ad-vid-2" src="" autoplay loop muted playsinline class="ad-layer"></video>
+                    
+                    <div class="ad-overlay" id="ad-overlay">
+                        <div class="ad-content" id="ad-content">
+                            <div class="ad-tag" id="ad-tag">System Ready</div>
+                            <h2 class="ad-title" id="ad-title">Awaiting Audience</h2>
+                            <p class="ad-desc" id="ad-desc">Scanning for demographics...</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
